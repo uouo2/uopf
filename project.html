@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UO's Portfolio</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/project.css">
+    <!-- 파비 -->
+    <link rel="icon" href="img/face.png">
+    <!-- 제이쿼리 -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- 고스트 -->
+    <script src="js/subscript.js" defer></script>
+    <!-- 스크립트 -->
+    <script src="js/project.js" defer></script>
+</head>
+
+<body>
+    <!-- 고스트 -->
+    <canvas id="canvas"></canvas>
+    <!-- 커서 -->
+    <div id="pink-cursor"></div>
+
+    <!-- 네비 -->
+    <div class="next-button">
+        <a href="about.html">
+            <img class="left" src="img/arrow.png" alt="arrow">
+        </a>
+        <a href="index.html">
+            <img class="home" src="img/home.png" alt="home">
+        </a>
+        <a href="contact.html">
+            <img class="right" src="img/arrow.png" alt="arrow">
+        </a>
+    </div>
+
+    <!-- 상단 -->
+    <section class="project">
+        <div class="fix">
+            <h1>PROJECTS</h1>
+            <div class="fixmenu">
+                <a href="#" class="scroll-btn" data-target="#web-section">WEB</a>
+                <a href="#" class="scroll-btn" data-target="#app-section">APP</a>
+                <a href="#" class="scroll-btn" data-target="#graphic-section">GRAPHIC</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 웹 -->
+    <div class="project-section websection" id="web-section">
+        <h3 class="sub-title">Web Design</h3>
+        <div class="project-grid">
+            <div class="project-card web">
+                <img src="img/skylogo.png" alt="웹디자인 썸네일">
+                <h4>스카이티켓</h4>
+                <p>협업 리디자인</p>
+                <div class="button-group">
+                    <a href="https://ko.skyticket.com/?ad_so=google_ml&ad_cp=1056465257&ad_ag=57363876212&ad_loi=&ad_lop=9220225&ad_dv=c&ad_nw=g&ad_mt=p&ad_kw=%EC%8A%A4%EC%B9%B4%EC%9D%B4%20%ED%8B%B0%EC%BC%93&gad_source=1&gad_campaignid=1056465257&gbraid=0AAAAADnHEzsvXFHMLs2gSQs7XfSTYxqME&gclid=CjwKCAjw7_DEBhAeEiwAWKiCC14wH0UNNzNYbMVGMNK7-Tdbq1bwpQvyAxEXkANO7_sECNxfmxvqNhoC43MQAvD_BwE"
+                        target="_blank" class="btn">기존 사이트</a>
+                    <a href="https://uouo2.github.io/sky/"
+                        target="_blank" class="btn">리디자인</a>
+                </div>
+            </div>
+            <div class="project-card web">
+                <img src="img/orangelogo.png" alt="웹디자인 썸네일">
+                <h4>E1 오렌지카드</h4>
+                <p>협업 클론코딩</p>
+                <div class="button-group">
+                    <a href="https://www.e1orangecard.com/main" target="_blank" class="btn">기존 사이트</a>
+                    <a href="https://uouo2.github.io/orange/" target="_blank" class="btn">클론코딩</a>
+                </div>
+            </div>
+            <div class="project-card web">
+                <img src="img/차연logo.png" alt="웹디자인 썸네일">
+                <h4>차연</h4>
+                <p>협업 웹디자인 / 브랜딩</p>
+                <div class="button-group">
+                    <a href="https://uouo2.github.io/cham/"
+                        target="_blank" class="btn">메인</a>
+                    <a href="https://uouo2.github.io/chas1/"
+                        target="_blank" class="btn">서브1</a>
+                    <a href="https://uouo2.github.io/chas2/"
+                        target="_blank" class="btn">서브2</a>
+                </div>
+            </div>
+            <div class="project-card web">
+                <img src="img/서운logo.jpg" alt="웹디자인 썸네일">
+                <h4>서운동산</h4>
+                <p>리디자인</p>
+                <div class="button-group">
+                    <a href="http://www.seowoon.co.kr/" target="_blank" class="btn">기존 사이트</a>
+                    <a href="https://uouo2.github.io/dongsan/"
+                        target="_blank" class="btn">리디자인</a>
+                </div>
+            </div>
+            <div class="project-card web">
+                <img src="img/영화제logo.png" alt="웹디자인 썸네일">
+                <h4>서울국제환경영화제</h4>
+                <p>클론코딩</p>
+                <div class="button-group">
+                    <a href="https://sieff.kr/" target="_blank" class="btn">기존 사이트</a>
+                    <a href="https://uouo2.github.io/mov/" target="_blank" class="btn">클론코딩</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 앱 -->
+    <div class="project-section appsection" id="app-section">
+        <h3 class="sub-title">App Design</h3>
+        <div class="project-grid">
+            <div class="project-card app" data-full="img/이야기.png">
+                <img src="img/이야기썸네일.png" alt="앱디자인 썸네일">
+                <h4>이야기 모바일</h4>
+                <p>앱디자인 [클릭 시 팝업]</p>
+            </div>
+            <div class="project-card app" data-full="img/모주.png">
+                <img src="img/모주썸네일.png" alt="앱디자인 썸네일">
+                <h4>모주</h4>
+                <p>앱디자인 [클릭 시 팝업]</p>
+            </div>
+            <div class="project-card app" data-full="img/요이타.png">
+                <img src="img/요이타썸네일1.png" alt="앱디자인 썸네일">
+                <h4>요이타</h4>
+                <p>협업 앱디자인 [클릭 시 팝업]</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 앱 팝업 -->
+    <div class="app-popup" id="app-popup">
+        <div class="popup-content">
+            <span class="close" onclick="closeAppPopup()">×</span>
+            <div class="phone-frame">
+                <div class="scroll-screen">
+                    <img id="app-popup-img" src="img/이야기.png" alt="전체 앱 화면">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="app-popup" id="app-popup-1">
+        <div class="popup-content">
+            <span class="close" onclick="closeAppPopup()">×</span>
+            <div class="phone-frame">
+                <div class="scroll-screen">
+                    <img id="app-popup-img" src="img/요이타.png" alt="전체 앱 화면">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="app-popup" id="app-popup-2">
+        <div class="popup-content">
+            <span class="close" onclick="closeAppPopup()">×</span>
+            <div class="phone-frame">
+                <div class="scroll-screen">
+                    <img id="app-popup-img" src="img/모주.png" alt="전체 앱 화면">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 그래픽 -->
+    <div class="project-section" id="graphic-section">
+        <h3 class="sub-title">Graphic Design</h3>
+        <div class="graphic-grid">
+            <div class="graphic-card tall" onclick="openGraphicPopup('img/1명량한도그.png')" data-bg="img/1명량한도그.png">
+                <div class="text-overlay">명랑한DOG(브랜딩)</div>
+            </div>
+            <div class="graphic-card tall" onclick="openGraphicPopup('img/2새우장상세.png')" data-bg="img/2새우장상세.png">
+                <div class="text-overlay">까졌다 새우장(상세페이지)</div>
+            </div>
+            <div class="graphic-card tall" onclick="openGraphicPopup('img/3버킷햇상세.png')" data-bg="img/3버킷햇상세.png">
+                <div class="text-overlay">젝시믹스 버킷햇(상세페이지)</div>
+            </div>
+            <div class="graphic-card " onclick="openGraphicPopup('img/4느루logo.png')" data-bg="img/4느루logo.png">
+                <div class="text-overlay">느루 침대(로고)</div>
+            </div>
+            <div class="graphic-card " onclick="openGraphicPopup('img/5아인스짐logo.png')" data-bg="img/5아인스짐logo.png">
+                <div class="text-overlay">아인스짐 헬스(로고)</div>
+            </div>
+            <div class="graphic-card" onclick="openGraphicPopup('img/6logo.png')" data-bg="img/6logo.png">
+                <div class="text-overlay">이야기모바일(로고)</div>
+            </div>
+            <div class="graphic-card " onclick="openGraphicPopup('img/7광진logo.jpg')" data-bg="img/7광진logo.jpg">
+                <div class="text-overlay">세무사 광진(로고)</div>
+            </div>
+            <div class="graphic-card" onclick="openGraphicPopup('img/8햄버거세로.png')" data-bg="img/8햄버거세로.png">
+                <div class="text-overlay">버거킹(포스터)</div>
+            </div>
+            <div class="graphic-card" onclick="openGraphicPopup('img/9맥주세로.png')" data-bg="img/9맥주세로.png">
+                <div class="text-overlay">테라(포스터)</div>
+            </div>
+            <div class="graphic-card" onclick="openGraphicPopup('img/10두부사각.png')" data-bg="img/10두부사각.png">
+                <div class="text-overlay">행복한콩(배너)</div>
+            </div>
+            <div class="graphic-card" onclick="openGraphicPopup('img/11모코콩.png')" data-bg="img/11모코콩.png">
+                <div class="text-overlay">로스트아크 달리기대회(배너)</div>
+            </div>
+            <div class="graphic-card" onclick="openGraphicPopup('img/12선크림사각.png')" data-bg="img/12선크림사각.png">
+                <div class="text-overlay">민트썬 썬크림(배너)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 그래픽 팝업 -->
+    <div class="graphic-popup" id="graphic-popup">
+        <div class="g-popbox">
+            <span class="close" onclick="closeGraphicPopup()">×</span>
+            <img id="graphic-popup-img" src="" alt="팝업 이미지">
+        </div>
+    </div>
+
+</body>
+
+</html>

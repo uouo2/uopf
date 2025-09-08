@@ -1,0 +1,523 @@
+@charset "utf-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* 폰트 */
+@font-face {
+    font-family: 'Giants-Bold';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-1@1.1/Giants-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'text';
+    src: url('https://fastly.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css');
+    font-weight: 400;
+    font-style: normal;
+}
+/* 고스트 */
+#canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  display: block;
+  opacity: 0.7;
+}
+body {
+    overflow-x: hidden;
+    font-family: 'Giants-Bold';
+    background-color: black;
+}
+
+body,
+html {
+    cursor: none;
+    margin: 0;
+}
+
+p,
+a,
+li {
+    font-family: 'text';
+}
+a,
+h2,
+p {
+    text-decoration: none;
+    color: #fff;
+}
+a:hover {
+    cursor: none;
+}
+/* 커서 */
+#pink-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #ff90d9;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: background-color 0.2s ease;
+    z-index: 999;
+}
+
+
+.project-section .sub-title {
+    color: #ff90d9;
+}
+
+
+section {
+    width: 100vw;
+    position: relative;
+    display: flex;
+}
+
+section h1 {
+    font-size: 3.5rem;
+    color: #ff90d9;
+}
+
+/* 네비 */
+.next-button {
+    position: fixed;
+    bottom: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    border-radius: 30px;
+    padding: 2px 20px;
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    border: 2px solid #000;
+}
+
+.next-button a {
+ line-height: 1;
+}
+
+.next-button a .left,
+.next-button a .right {
+    width: 50px;
+    height: 50px;
+}
+
+.next-button .left {
+    transform: rotate(180deg);
+}
+
+.next-button a .home {
+    width: 35px;
+    height: 35px;
+}
+
+.next-button:hover a {
+    cursor: none;
+}
+
+
+
+
+/* 상단 */
+
+.fix {
+    width: 100%;
+    position: fixed;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #fff;
+    background-color: black;
+    z-index: 99;
+    flex-wrap: wrap;
+}
+
+.fix h1 {
+    margin-left: 5%;
+}
+
+.fixmenu {
+    display: flex;
+    justify-content: space-around;
+    gap: 2.5rem;
+    margin-right: 2rem;
+}
+
+.fixmenu>a {
+    font-size: 1.5rem;
+    padding: 2rem 2.5rem;
+    font-family: 'Giants-Bold';
+}
+
+.fixmenu a:hover {
+    color: #ff90d9;
+    cursor: none;
+}
+
+/* 섹션시작 */
+
+.project-section {
+    width: 90%;
+    margin: 0 auto 200px auto ;
+}
+
+.sub-title {
+    color: #fff;
+    font-size: 3rem;
+    margin: 15rem 0 8rem 0;
+}
+
+/* 프로젝트 */
+
+.websection .project-grid {
+    display: grid;
+    grid-template-columns: repeat( 5, 1fr);
+    gap: 1rem;
+}
+
+.project-card {
+    border: 1px solid #ff90d9;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #000000;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px #ff90d9aa;
+}
+
+.project-card img {
+    width: 15rem;
+    height: 13rem;
+    object-fit: contain;
+    margin: 0 auto;
+    display: block;
+    padding: 2rem 0;
+}
+
+.project-card h4 {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #999999;
+    margin: 1rem 1rem 0.5rem;
+}
+
+.project-card p {
+    text-align: center;
+    font-size: 1rem;
+    color: #ccc;
+    margin: 0 1rem 1rem;
+    line-height: 1.4;
+    margin-bottom: 2rem;
+}
+
+/* 웹버튼 */
+.button-group {
+    display: flex;
+
+    padding: 0 2rem 2rem;
+    justify-content: space-between;
+}
+
+.btn {
+    border: 1px solid #613652;
+    color: #a5a5a5;
+    padding: 0.5rem 1.5rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.btn:hover {
+    background-color: #ff90d9;
+    color: #2e2e2e;
+}
+
+/* 앱 */
+
+.appsection .project-grid {
+    display: grid;
+    grid-template-columns: repeat( 3, 1fr);
+    gap: 4rem;
+}
+.appsection h4{
+    font-size: 1.5rem;
+}
+.appsection p {
+    font-size: 1rem;
+}
+
+.app-popup,
+.graphic-popup {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: ns-resize;
+}
+
+.popup-content {
+    position: relative;
+    max-width: 400px;
+    width: 90%;
+}
+
+.phone-frame {
+    background: url(../img/mockup.png) no-repeat center/contain;
+    border-radius: 30px;
+    padding: 1.4rem;
+    overflow: hidden;
+    height: 800px;
+    width: 410px;
+}
+
+.scroll-screen {
+    overflow-y: auto;
+    height: 100%;
+    border-radius: 50px;
+    scrollbar-width: none;
+}
+.project-card.app img {
+    width: 350px;
+    height: 350px;
+}
+.scroll-screen img {
+    width: 100%;
+    display: block;
+}
+
+.close {
+    position: absolute;
+    top: 2%;
+    right: 0;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #000000;
+    cursor: pointer;
+}
+
+
+
+
+/* 그래픽 */
+.graphic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 260px;
+    gap: 3rem;
+    background-color: #000;
+}
+
+
+.graphic-card {
+    position: relative;
+    border: 1px solid #ff90d9;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.graphic-card:hover {
+    transform: scale(1.02);
+}
+
+.graphic-card.wide {
+    grid-column: span 3;
+}
+
+.graphic-card.tall {
+    grid-row: span 2;
+}
+
+.graphic-card.wide.tall {
+    grid-column: span 3;
+    grid-row: span 2;
+}
+
+/* 그래픽 호버 */
+.graphic-card::before {
+    content: '';
+    background-size: cover;
+    background-position: center;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 0;
+}
+
+.graphic-card:hover::before {
+    opacity: 1;
+}
+
+/* 그래픽 텍스트 */
+.text-overlay {
+    color: #a5a5a5;
+    font-size: 1.5rem;
+    z-index: 1;
+    text-align: center;
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: opacity 0.4s ease;
+    font-family: 'Giants-Bold';
+}
+
+.graphic-card:hover .text-overlay {
+    opacity: 0;
+}
+
+/* 그래픽 팝업 */
+.graphic-popup {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    top: 50%;
+    max-width: 650px;
+    max-height: 800px;
+    overflow: scroll;
+    background: #1b1b1b;
+    justify-content: center;
+    align-items: center;
+    border-radius: 30px;
+    scrollbar-width: none;
+    cursor: ns-resize;
+}
+
+.graphic-popup img {
+    position: relative;
+    width: 100%;
+    border: 3px solid #ff90d9;
+    border-radius: 30px;
+    object-fit: contain;
+}
+
+.g-popbox {
+    width: 100%;
+    height: 100%;
+}
+
+.graphic-popup .close {
+    position: absolute;
+    top: 0%;
+    right: 2%;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #000000;
+    cursor: pointer;
+    z-index: 999;
+}
+
+
+
+
+/* 반응형 */
+
+
+/* 태블릿 */
+@media screen and (max-width: 1024px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+
+    .websection .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+       .appsection .project-grid {
+        grid-template-columns: repeat(1, 1fr);
+       }
+
+
+    .graphic-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 150px;
+        gap: 1.5rem;
+    }
+
+    .text-overlay {
+        font-size: 1rem;
+    }
+
+}
+
+
+
+/* 모바일 */
+@media screen and (max-width: 500px) {
+
+    .fix h1 {
+        margin-left: 5%;
+    }
+
+    .fixmenu {
+        display: flex;
+        justify-content: space-around;
+        gap: 0.2rem;
+        margin: 0;
+    }
+
+    .fixmenu a {
+        font-size: 1.2rem;
+        padding: 1rem 2rem;
+        font-family: 'Giants-Bold';
+    }
+
+    .sub-title {
+        font-size: 2rem;
+    }
+
+    .project-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .button-group {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .btn {
+        padding: 0.2rem 0rem;
+        margin: 5px;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    .graphic-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 100px;
+        gap: 0.5rem;
+    }
+    .project-card img{
+        display: none;
+    }
+
+    .text-overlay {
+        font-size: 0.8rem;
+    }
+
+
+}

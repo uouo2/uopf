@@ -1,0 +1,219 @@
+@charset "utf-8";
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 폰트 */
+@font-face {
+    font-family: 'Giants-Bold';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-1@1.1/Giants-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'text';
+    src: url('https://fastly.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css');
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* 고스트 */
+#canvas {
+    margin: 0 auto;
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none; /* 클릭 이벤트 통과 */
+}
+
+/* 🔥 핵심 수정 부분 */
+body, html {
+    background-color: rgb(0, 0, 0);
+    width: 100%; /* 100vh에서 100%로 변경 */
+    height: 100%; /* 추가 */
+    overflow-x: hidden; /* x축만 차단 */
+    overflow-y: hidden; /* y축도 차단하되 스크롤 방지 */
+    font-family: 'Giants-Bold';
+    cursor: none;
+    margin: 0;
+    position: relative;
+}
+
+a, h1, p {
+    text-decoration: none;
+    color: #fff;
+    cursor: none;
+}
+
+a {
+    font-family: 'Giants-Bold';
+}
+
+/* 커서 */
+#pink-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: rgb(255, 144, 217);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: background-color 0.2s ease;
+    z-index: 9999;
+}
+
+/* 메인 */
+.mainfage {
+    width: 100%; /* 100vw에서 100%로 변경 */
+    height: 100vh;
+    position: relative;
+    z-index: 2; /* canvas보다 높게 설정 */
+}
+
+h1 {
+    color: #FF8CD5;
+    font-size: 5.5rem;
+    font-weight: 800;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.main-fage .f5 {
+    background: url(../img/말풍선.png) no-repeat center/cover;
+    width: 200px;
+    height: 120px;
+    position: absolute;
+    top: 30%; 
+    left: 20%;
+}
+
+.main-fage button {
+    width: 12rem;
+    height: 3rem;
+    border: 1px solid #fff;
+    background-color: black;
+    border-radius: 30px;
+    position: absolute;
+    bottom: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.main-fage button a {
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 5px;
+}
+
+.main-fage button:hover a {
+    color: #FF8CD5;
+}
+
+.main-fage button:hover {
+    cursor: none;
+}
+
+/* 네비 */
+.nav-fage {
+    width: 100%; /* 100vw에서 100%로 변경 */
+    height: 100vh;
+    position: absolute; /* fixed에서 absolute로 되돌림 */
+    top: 50%; /* 0에서 50%로 되돌림 */
+    left: 50%; /* 0에서 50%로 되돌림 */
+    transform: translate(-50%, -50%); /* transform 되돌림 */
+    background: #000000;
+    display: none;
+    z-index: 100; /* 가장 높은 레이어 */
+}
+
+.nav-fage span {
+    background: url(../img/home.png) no-repeat center/contain;
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    top: 50%;
+    left: 20%;
+    transform: translateY(-50%);
+}
+
+.nav-fage span:hover {
+    background: url(../img/homewhite.png) no-repeat center/contain;
+}
+
+.nav-fage nav {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.nav-fage nav a {
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.nav-fage nav a:hover {
+    color: #FF8CD5;
+}
+
+/* 반응형 */
+/* 태블릿 */
+@media screen and (max-width: 1024px) {
+    h1 { /* .main-fage h1에서 h1로 수정 */
+        font-size: 3.5rem;
+        width: 500px;
+        text-align: center;
+    }
+    .main-fage button { /* button에서 .main-fage button으로 수정 */
+        bottom: 20%;
+    }
+    .main-fage .f5 {
+        width: 160px;
+        height: 100px;
+    }
+}
+
+/* 모바일 */
+@media screen and (max-width: 425px) {
+    html, body {
+        overflow-x: hidden; /* x축만 차단 */
+        overflow-y: auto; /* y축은 필요시 스크롤 허용 */
+        width: 100%;
+        height: 100%;
+        /* position: fixed 제거 */
+    }
+    
+    h1 { /* .main-fage h1에서 h1로 수정 */
+        font-size: 2rem;
+    }
+    
+    .nav-fage span {
+        width: 20px; /* height도 추가하는 것이 좋음 */
+        height: 20px; /* 추가 */
+    }
+    
+    .nav-fage nav a {
+        font-size: 1.6rem;
+    }
+    
+    /* 모바일에서 터치 영역 확보 */
+    .main-fage button {
+        touch-action: manipulation; /* 터치 최적화 */
+        pointer-events: auto; /* 클릭 이벤트 활성화 */
+    }
+    
+    .nav-fage span {
+        pointer-events: auto; /* 클릭 이벤트 활성화 */
+    }
+}
